@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material Specifications &amp; Swatches — Shivay Decor</title>
+  <meta name="description" content="Inspect wholesale architectural material specifications, finish swatches, sheet area requirements, and instant wholesale rates from Shivay Decor, Ahmedabad.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-page="detail" data-root=".." class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <div id="site-header-mount"></div>
+
+  <main class="flex-1">
+
+    <!-- Breadcrumb & Product Line Switcher -->
+    <div class="bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-4 flex flex-wrap items-center justify-between gap-4">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2">
+          <a href="../shivay_decor_wholesale_catalog/code.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Back to Catalog</span>
+          </a>
+          <span class="text-on-surface-variant font-body text-body-sm" aria-hidden="true">/</span>
+          <span id="detail-cat-crumb" class="font-body text-body-sm text-on-surface-variant">Surfaces &amp; Panels</span>
+          <span class="text-on-surface-variant font-body text-body-sm" aria-hidden="true">/</span>
+          <span id="detail-title-crumb" class="font-label text-label-md text-on-surface">Architectural HPL Laminates</span>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <label class="flex items-center gap-2">
+            <span class="font-label text-label-md text-on-surface-variant hidden sm:inline">Switch Material:</span>
+            <select id="product-switcher" onchange="switchProduct(this.value)" class="rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:outline-none">
+            </select>
+          </label>
+          <span id="detail-sku-series" class="font-mono text-mono-md text-secondary tabular-nums hidden md:inline">SKU: SD-HPL-100</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Detail Hero Split -->
+    <section class="py-12 bg-background border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left Visual & Interactive Finish Selector -->
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <figure class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden shadow-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+              <img id="detail-image" src="../assets/img/cat-laminates.jpg" alt="Architectural surface material preview" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="px-5 py-3.5 bg-surface-container-low border-t border-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <span id="active-swatch-name" class="font-label text-label-md text-on-surface">Selected Finish: Terracotta Suede Matte</span>
+              <span id="active-swatch-sku" class="font-mono text-mono-md text-secondary tabular-nums">SD-1042-MT</span>
+            </figcaption>
+          </figure>
+
+          <!-- Finish Swatches -->
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-md text-on-surface-variant">Select Finish Sample (more lots stocked at Tragad Road showroom)</span>
+            <div id="swatch-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          </div>
+
+          <!-- Sheet / Coverage Estimator -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">calculate</span>
+                <h2 class="font-headline text-title-md font-semibold text-on-surface">8ft × 4ft Sheet Coverage Estimator</h2>
+              </div>
+              <span class="font-mono text-[11px] text-on-surface-variant">32 sq.ft / sheet</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <label class="sm:col-span-6 flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-variant">Project surface area (sq. ft.)</span>
+                <input id="calc-sqft" type="number" min="32" value="640" oninput="updateSheetCalc()" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:outline-none">
+              </label>
+              <div class="sm:col-span-6 p-3 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant block uppercase">Estimated Sheets (+10%)</span>
+                  <span id="calc-result" class="font-headline text-title-lg text-primary tabular-nums">22 Sheets</span>
+                </div>
+                <button type="button" onclick="applyCalcToQty()" class="px-3 py-1.5 rounded bg-surface-container text-primary font-label text-label-md hover:bg-surface-variant transition-colors">Use Qty</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Specification & Wholesale Inquiry Column -->
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <div class="flex flex-col gap-3">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded bg-surface-container-high border border-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">inventory_2</span>
+              <span class="font-label text-label-md text-on-surface">In Stock · Tragad Road Warehouse</span>
+            </div>
+
+            <h1 id="detail-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Architectural HPL Laminates (1.0mm &amp; 0.8mm)
+            </h1>
+
+            <p id="detail-summary" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              High-pressure decorative laminates engineered for wardrobes, modular kitchens, office partitions, and commercial wall cladding. Available in full 8ft × 4ft sheets at direct wholesale rates.
+            </p>
+          </div>
+
+          <!-- 4 Key Attributes Grid -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Dimensions</span>
+              <span id="detail-dim" class="font-mono text-mono-md text-on-surface tabular-nums">8ft × 4ft (2440 × 1220mm)</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Thickness / Spec</span>
+              <span id="detail-thickness" class="font-mono text-mono-md text-on-surface tabular-nums">0.8mm · 1.0mm · 1.25mm</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Active Finish</span>
+              <span id="active-swatch-texture" class="font-body text-body-md text-on-surface">Zero-gloss anti-fingerprint suede finish</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Wholesale MOQ</span>
+              <span id="detail-moq" class="font-mono text-mono-md text-on-surface tabular-nums">10+ Sheets (Mix &amp; Match)</span>
+            </div>
+          </div>
+
+          <!-- Add to BOQ Bar -->
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="addCurrentToBoq()" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-tertiary text-on-tertiary font-label text-label-lg hover:bg-tertiary-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">playlist_add</span>
+              <span>Add Selected Finish to BOQ List</span>
+            </button>
+            <a href="tel:+919724229343" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-mono text-mono-md hover:border-primary transition-colors tabular-nums">
+              <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">call</span>
+              <span>+91 97242 29343</span>
+            </a>
+          </div>
+
+          <!-- Quick Wholesale Inquiry Box -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-lg text-on-surface">Request Wholesale Rate</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Enter your required quantity and phone number for an immediate quote from Vikas Patoliya or Kuldip Patoliya.
+              </p>
+            </div>
+
+            <form class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end" onsubmit="handleDetailQuote(event)">
+              <label class="sm:col-span-4 flex flex-col gap-1.5">
+                <span id="detail-qty-label" class="font-label text-label-md text-on-surface">Quantity (Sheets)</span>
+                <input id="detail-qty" type="number" min="1" value="25" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="sm:col-span-5 flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Phone / WhatsApp</span>
+                <input id="detail-phone" type="tel" required placeholder="+91 98250 00000" inputmode="numeric" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 tabular-nums focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+              </label>
+
+              <div class="sm:col-span-3">
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span>Get Rate</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="detail-confirmation" class="hidden rounded border border-tertiary bg-surface-container-lowest p-3.5 flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg text-tertiary shrink-0" aria-hidden="true">check_circle</span>
+              <span id="detail-confirmation-text" class="font-body text-body-sm text-on-surface">
+                Wholesale rate request sent to our Tragad Road desk.
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Technical Specifications -->
+    <section class="py-12 bg-surface-container-low border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-4 flex flex-col gap-2">
+          <h2 class="font-headline text-headline-md text-on-surface">Technical Specifications</h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Standardized architectural performance metrics for this wholesale material line.
+          </p>
+        </div>
+
+        <div id="detail-specs-table" class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant"></div>
+      </div>
+    </section>
+
+    <!-- Related Categories -->
+    <section class="py-16 bg-background">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-8">
+        <div class="flex items-end justify-between gap-4">
+          <h2 class="font-headline text-headline-md text-on-surface">Pair With Other Wholesale Materials</h2>
+          <a href="../shivay_decor_wholesale_catalog/code.html" class="font-label text-label-lg text-primary hover:underline">View All 9 Materials</a>
+        </div>
+
+        <div id="related-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/catalog-data.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+    let currentProduct = null;
+    let selectedFinishName = '';
+    let selectedFinishSku = '';
+
+    function loadProduct(itemId) {
+      const products = window.SHIVAY_DATA?.products || [];
+      const product = products.find((p) => p.id === itemId) || products[0];
+      if (!product) return;
+      currentProduct = product;
+
+      document.title = `${product.shortTitle} — Shivay Decor`;
+      document.getElementById('detail-cat-crumb').textContent = product.categoryLabel;
+      document.getElementById('detail-title-crumb').textContent = product.shortTitle;
+      document.getElementById('detail-sku-series').textContent = `SKU Series: ${product.sku}`;
+      document.getElementById('detail-image').src = `../assets/img/${product.image}`;
+      document.getElementById('detail-image').alt = product.title;
+      document.getElementById('detail-title').textContent = product.title;
+      document.getElementById('detail-summary').textContent = product.summary;
+      document.getElementById('detail-dim').textContent = product.dimensions;
+      document.getElementById('detail-thickness').textContent = product.thickness;
+      document.getElementById('detail-moq').textContent = product.moq;
+      document.getElementById('detail-qty-label').textContent = `Quantity (${product.unitLabel})`;
+      document.getElementById('detail-qty').value = product.defaultQty;
+      document.getElementById('detail-confirmation').classList.add('hidden');
+
+      const switcher = document.getElementById('product-switcher');
+      if (switcher) switcher.value = product.id;
+
+      // Render Swatches
+      const swatchGrid = document.getElementById('swatch-grid');
+      swatchGrid.innerHTML = product.swatches
+        .map((s, idx) => `
+          <button type="button" onclick="selectSwatch(${idx}, this)" class="finish-btn text-left p-3 rounded ${idx === 0 ? 'border-2 border-primary bg-surface-container-low' : 'border border-outline-variant bg-surface-container-lowest hover:border-primary'} flex flex-col gap-2 transition-colors">
+            <span class="w-full h-6 rounded-sm block border border-black/10" style="background:${s.color}" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-on-surface leading-tight">${s.name}</span>
+          </button>
+        `)
+        .join('');
+
+      if (product.swatches[0]) {
+        selectedFinishName = product.swatches[0].name;
+        selectedFinishSku = product.swatches[0].sku;
+        document.getElementById('active-swatch-name').textContent = `Selected Finish: ${selectedFinishName}`;
+        document.getElementById('active-swatch-sku').textContent = selectedFinishSku;
+        document.getElementById('active-swatch-texture').textContent = product.swatches[0].texture;
+      }
+
+      // Render Specs Table
+      document.getElementById('detail-specs-table').innerHTML = product.specs
+        .map(([k, v]) => `
+          <div class="px-6 py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <span class="font-label text-label-lg text-on-surface-variant">${k}</span>
+            <span class="sm:col-span-2 font-body text-body-md text-on-surface">${v}</span>
+          </div>
+        `)
+        .join('');
+
+      // Render Related (3 others from different categories)
+      const related = products.filter((p) => p.id !== product.id).slice(0, 3);
+      document.getElementById('related-grid').innerHTML = related
+        .map((r) => `
+          <a href="../shivay_decor_product_detail/code.html?item=${r.id}" class="arch-card h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="../assets/img/${r.image}" alt="${r.title}" class="arch-card-img w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-1.5">
+              <h3 class="font-headline text-title-lg text-on-surface">${r.shortTitle}</h3>
+              <p class="font-mono text-mono-md text-secondary tabular-nums">${r.specBadge}</p>
+              <p class="font-body text-body-md text-on-surface-variant">${r.summary}</p>
+            </div>
+          </a>
+        `)
+        .join('');
+    }
+
+    function selectSwatch(idx, btn) {
+      if (!currentProduct) return;
+      const s = currentProduct.swatches[idx];
+      if (!s) return;
+      selectedFinishName = s.name;
+      selectedFinishSku = s.sku;
+      document.getElementById('active-swatch-name').textContent = `Selected Finish: ${s.name}`;
+      document.getElementById('active-swatch-sku').textContent = s.sku;
+      document.getElementById('active-swatch-texture').textContent = s.texture;
+
+      document.querySelectorAll('.finish-btn').forEach((el) => {
+        el.classList.remove('border-2', 'border-primary', 'bg-surface-container-low');
+        el.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest');
+      });
+      btn.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest');
+      btn.classList.add('border-2', 'border-primary', 'bg-surface-container-low');
+    }
+
+    function switchProduct(id) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('item', id);
+      window.history.replaceState({}, '', url);
+      loadProduct(id);
+    }
+
+    function updateSheetCalc() {
+      const sqft = Math.max(1, Number(document.getElementById('calc-sqft').value || 0));
+      const sheets = Math.ceil((sqft / 32) * 1.1);
+      document.getElementById('calc-result').textContent = `${sheets} Sheet${sheets === 1 ? '' : 's'}`;
+      return sheets;
+    }
+
+    function applyCalcToQty() {
+      const sheets = updateSheetCalc();
+      document.getElementById('detail-qty').value = sheets;
+      window.sdToast(`Updated quantity to ${sheets} sheets`);
+    }
+
+    function addCurrentToBoq() {
+      if (!currentProduct) return;
+      const qty = Math.max(1, Number(document.getElementById('detail-qty').value || currentProduct.defaultQty));
+      window.sdAddToBoq({
+        sku: selectedFinishSku || currentProduct.sku,
+        title: currentProduct.shortTitle,
+        finish: selectedFinishName,
+        qty,
+        unit: currentProduct.unitLabel
+      });
+    }
+
+    function handleDetailQuote(event) {
+      event.preventDefault();
+      const qty = document.getElementById('detail-qty').value || currentProduct?.defaultQty || '25';
+      const phone = document.getElementById('detail-phone').value.trim();
+      const box = document.getElementById('detail-confirmation');
+      const text = document.getElementById('detail-confirmation-text');
+      text.textContent = `Quote logged for ${qty} ${currentProduct?.unitLabel || 'units'} of ${selectedFinishName} (${selectedFinishSku}). Our Tragad Road desk will reach out on ${phone}.`;
+      box.classList.remove('hidden');
+      window.sdToast('Wholesale rate inquiry logged');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const products = window.SHIVAY_DATA?.products || [];
+      const switcher = document.getElementById('product-switcher');
+      if (switcher) {
+        switcher.innerHTML = products.map((p) => `<option value="${p.id}">${p.shortTitle}</option>`).join('');
+      }
+      const params = new URLSearchParams(window.location.search);
+      loadProduct(params.get('item') || 'sd-hpl-100');
+      updateSheetCalc();
+    });
+  </script>
+</body>
+</html>

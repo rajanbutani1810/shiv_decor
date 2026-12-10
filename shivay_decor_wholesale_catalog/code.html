@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wholesale Surface &amp; Hardware Catalog — Shivay Decor</title>
+  <meta name="description" content="Browse wholesale 0.8mm & 1.0mm HPL laminates, natural Burma teak & smoked walnut veneers, fluted charcoal louvers, BWP marine plywood, epoxy resin tables, and SS 304 hardware.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-page="catalog" data-root=".." class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <div id="site-header-mount"></div>
+
+  <main class="flex-1">
+
+    <!-- Catalog Header & Search Bar -->
+    <section class="bg-surface bg-architectural-grid border-b border-outline-variant py-12">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="flex flex-col gap-2.5 max-w-2xl">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2">
+            <a href="../shivay_decor_wholesale_showroom/code.html" class="font-label text-label-md text-primary hover:underline">Home</a>
+            <span class="text-on-surface-variant font-body text-body-sm" aria-hidden="true">/</span>
+            <span class="font-label text-label-md text-on-surface-variant">Wholesale Catalog</span>
+          </nav>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            Wholesale Surface &amp; Hardware Catalog
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Explore 9 core wholesale lines stocked at Tragad Road. Inspect technical specs, compare swatches, or shortlist lines into your BOQ list.
+          </p>
+        </div>
+
+        <div class="w-full md:w-80">
+          <label class="flex flex-col gap-1.5 w-full">
+            <span class="font-label text-label-md text-on-surface">Search materials, thickness, or SKU</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
+              <input id="catalog-search" type="search" placeholder="e.g. 1.0mm, teak, BWP, brass..." oninput="renderCatalog()" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Catalog Layout -->
+    <section class="py-12 bg-background">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Filter Sidebar -->
+        <aside class="lg:col-span-3 flex flex-col gap-6 lg:sticky lg:top-24">
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-5">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <h2 class="font-title text-title-md text-on-surface">Filter Catalog</h2>
+              <button type="button" onclick="resetCatalogFilters()" class="font-label text-label-md text-primary hover:text-secondary hover:underline">Reset</button>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <span class="font-label text-label-md text-on-surface-variant">Material Category</span>
+              <div class="grid grid-cols-2 lg:grid-cols-1 gap-2">
+                <label class="inline-flex items-center gap-2.5 cursor-pointer py-1">
+                  <input type="radio" name="cat-filter" value="all" checked onchange="renderCatalog()" class="text-primary focus:ring-primary border-outline">
+                  <span class="font-body text-body-md text-on-surface">All Materials (9)</span>
+                </label>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer py-1">
+                  <input type="radio" name="cat-filter" value="laminates" onchange="renderCatalog()" class="text-primary focus:ring-primary border-outline">
+                  <span class="font-body text-body-md text-on-surface">Laminates (HPL)</span>
+                </label>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer py-1">
+                  <input type="radio" name="cat-filter" value="veneers" onchange="renderCatalog()" class="text-primary focus:ring-primary border-outline">
+                  <span class="font-body text-body-md text-on-surface">Natural Veneers</span>
+                </label>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer py-1">
+                  <input type="radio" name="cat-filter" value="charcoal" onchange="renderCatalog()" class="text-primary focus:ring-primary border-outline">
+                  <span class="font-body text-body-md text-on-surface">Charcoal Louvers</span>
+                </label>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer py-1">
+                  <input type="radio" name="cat-filter" value="plywood" onchange="renderCatalog()" class="text-primary focus:ring-primary border-outline">
+                  <span class="font-body text-body-md text-on-surface">Plywood &amp; Timber</span>
+                </label>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer py-1">
+                  <input type="radio" name="cat-filter" value="resin" onchange="renderCatalog()" class="text-primary focus:ring-primary border-outline">
+                  <span class="font-body text-body-md text-on-surface">Epoxy Resin Tables</span>
+                </label>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer py-1">
+                  <input type="radio" name="cat-filter" value="hardware" onchange="renderCatalog()" class="text-primary focus:ring-primary border-outline">
+                  <span class="font-body text-body-md text-on-surface">Hardware &amp; Handles</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <article class="bg-tertiary text-on-tertiary border border-tertiary-container rounded-md p-5 flex flex-col gap-3">
+            <header class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-md text-on-tertiary">Need Bulk BOQ Pricing?</h3>
+              <p class="font-body text-body-sm text-on-tertiary-container">Direct Tragad Road trade desk</p>
+            </header>
+            <div class="flex flex-col gap-2 pt-2 border-t border-on-tertiary-container/20">
+              <a href="tel:+919724229343" class="font-mono text-mono-md text-secondary-container hover:underline tabular-nums">Vikas: +91 97242 29343</a>
+              <a href="tel:+917600130039" class="font-mono text-mono-md text-secondary-container hover:underline tabular-nums">Kuldip: +91 76001 30039</a>
+            </div>
+            <button type="button" onclick="window.sdOpenBoqDrawer()" class="mt-1 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-md hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+              <span>Review My BOQ List</span>
+            </button>
+          </article>
+        </aside>
+
+        <!-- Right Product Grid -->
+        <div class="lg:col-span-9 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-outline-variant">
+            <span id="product-count" class="font-label text-label-lg text-on-surface">Showing 9 Wholesale Products</span>
+            <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">All rates available on BOQ</span>
+          </div>
+
+          <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch"></div>
+
+          <div id="catalog-empty" class="hidden rounded-md border border-outline-variant bg-surface-container-low p-10 text-center flex flex-col items-center gap-3">
+            <span class="material-symbols-outlined text-headline-lg text-secondary" aria-hidden="true">search_off</span>
+            <h3 class="font-headline text-title-lg text-on-surface">No materials match your filter</h3>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md">Try clearing the search query or switching back to All Materials.</p>
+            <button type="button" onclick="resetCatalogFilters()" class="mt-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">Reset All Filters</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/catalog-data.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+    function renderCatalog() {
+      const products = window.SHIVAY_DATA?.products || [];
+      const selectedCat = document.querySelector('input[name="cat-filter"]:checked')?.value || 'all';
+      const query = (document.getElementById('catalog-search')?.value || '').toLowerCase().trim();
+
+      const filtered = products.filter((p) => {
+        const matchesCat = selectedCat === 'all' || p.category === selectedCat;
+        const haystack = `${p.sku} ${p.title} ${p.shortTitle} ${p.specBadge} ${p.summary} ${p.category}`.toLowerCase();
+        const matchesQuery = !query || haystack.includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('catalog-empty');
+      const count = document.getElementById('product-count');
+
+      count.textContent = `Showing ${filtered.length} Wholesale Product${filtered.length === 1 ? '' : 's'}`;
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((p) => {
+          const dots = (p.swatches || [])
+            .slice(0, 4)
+            .map((s) => `<span title="${s.name}" class="w-3.5 h-3.5 rounded-full border border-outline-variant inline-block" style="background:${s.color}"></span>`)
+            .join('');
+          return `
+            <article class="arch-card h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+              <a href="../shivay_decor_product_detail/code.html?item=${p.id}" class="aspect-[4/3] w-full bg-surface-container overflow-hidden block relative">
+                <img src="../assets/img/${p.image}" alt="${p.title}" class="arch-card-img w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface-container-lowest/95 backdrop-blur-xs border border-outline-variant shadow-sm font-mono text-[11px] font-medium text-on-surface tabular-nums">${p.sku}</span>
+              </a>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11.5px] text-secondary tabular-nums">${p.specBadge}</span>
+                    <div class="flex items-center gap-1 shrink-0" aria-label="Available finish swatches">${dots}</div>
+                  </div>
+                  <h3 class="font-title text-[17px] font-bold tracking-tight text-on-surface">
+                    <a href="../shivay_decor_product_detail/code.html?item=${p.id}" class="hover:text-secondary transition-colors">${p.shortTitle}</a>
+                  </h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">${p.summary}</p>
+                </div>
+                <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">${p.moqShort}</span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="window.sdAddToBoq({sku:'${p.sku}', title:'${p.shortTitle.replace(/'/g, "\\'")}', qty:${p.defaultQty}, unit:'${p.unitLabel}'})" class="whitespace-nowrap px-2.5 py-1.5 rounded border border-outline-variant bg-surface-container-low font-label text-label-md text-on-surface hover:border-primary transition-colors">
+                      + BOQ
+                    </button>
+                    <a href="../shivay_decor_product_detail/code.html?item=${p.id}" class="whitespace-nowrap inline-flex items-center gap-1 font-label text-label-lg text-primary hover:text-secondary">
+                      <span>Specs</span>
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function resetCatalogFilters() {
+      const allRadio = document.querySelector('input[name="cat-filter"][value="all"]');
+      if (allRadio) allRadio.checked = true;
+      const search = document.getElementById('catalog-search');
+      if (search) search.value = '';
+      renderCatalog();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Support ?cat= query param if linked directly
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('cat');
+      if (catParam) {
+        const radio = document.querySelector(`input[name="cat-filter"][value="${catParam}"]`);
+        if (radio) radio.checked = true;
+      }
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>

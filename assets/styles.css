@@ -1,0 +1,204 @@
+/* Shivay Decor — Architectural Surfaces Design System & Motion Layer */
+:root {
+  --sd-primary: #42240D;
+  --sd-primary-container: #5C3A21;
+  --sd-secondary: #914C18;
+  --sd-tertiary: #003236;
+  --sd-crimson: #9B362E;
+  --sd-bg: #FFFFFF;
+  --sd-surface: #FFF8F5;
+  --sd-surface-low: #FBF2ED;
+  --sd-surface-mid: #F6ECE8;
+  --sd-outline-variant: #D4C3B9;
+  --sd-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--sd-bg);
+  color: #1F1B18;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-headline,
+.font-display {
+  font-optical-sizing: auto;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Subtle Architectural Drafting Grid Background */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(66, 36, 13, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(66, 36, 13, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-teal-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Header scroll shadow state */
+.site-header {
+  transition: background-color 200ms var(--sd-ease), box-shadow 200ms var(--sd-ease), border-color 200ms var(--sd-ease);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 30px -12px rgba(66, 36, 13, 0.12);
+}
+
+/* Architectural Card Elevation & Image Zoom */
+.arch-card {
+  transition: transform 220ms var(--sd-ease), border-color 180ms var(--sd-ease), box-shadow 220ms var(--sd-ease);
+}
+
+.arch-card:hover {
+  transform: translateY(-3px);
+  border-color: #914C18;
+  box-shadow: 0 16px 36px -18px rgba(66, 36, 13, 0.18);
+}
+
+.arch-card-img {
+  transition: transform 450ms var(--sd-ease);
+}
+
+.arch-card:hover .arch-card-img {
+  transform: scale(1.04);
+}
+
+/* Editorial Underline Link */
+.nav-link-arch {
+  position: relative;
+}
+
+.nav-link-arch::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #914C18;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--sd-ease);
+}
+
+.nav-link-arch:hover::after,
+.nav-link-arch.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Scroll Reveal Animations */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms var(--sd-ease), transform 520ms var(--sd-ease);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal-delay="1"] { transition-delay: 70ms; }
+[data-reveal-delay="2"] { transition-delay: 140ms; }
+[data-reveal-delay="3"] { transition-delay: 210ms; }
+[data-reveal-delay="4"] { transition-delay: 280ms; }
+
+/* Marquee Ticker */
+@keyframes sd-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sd-marquee 38s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* FAQ Accordion Smooth Panel */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms var(--sd-ease);
+}
+
+.faq-item[data-open="true"] .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-item[data-open="true"] {
+  border-color: #914C18;
+  box-shadow: 0 10px 24px -16px rgba(66, 36, 13, 0.16);
+}
+
+.faq-answer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-chevron {
+  transition: transform 220ms var(--sd-ease), background-color 180ms var(--sd-ease);
+}
+
+.faq-item[data-open="true"] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Slide-over BOQ Drawer & Mobile Drawer */
+.drawer-panel {
+  transition: transform 260ms var(--sd-ease);
+}
+
+.drawer-backdrop {
+  transition: opacity 220ms var(--sd-ease);
+}
+
+/* Toast Feedback */
+.sd-toast {
+  transition: opacity 200ms var(--sd-ease), transform 200ms var(--sd-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .marquee-track { animation: none; }
+  .arch-card, .arch-card-img, .drawer-panel, .faq-answer {
+    transition: none !important;
+  }
+}

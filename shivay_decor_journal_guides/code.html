@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trade Journal &amp; Material Guides — Shivay Decor</title>
+  <meta name="description" content="Practical material specification guides written by Vikas Patoliya & Kuldip Patoliya at Shivay Decor, Ahmedabad: HPL thickness, book-matched veneers, BWP plywood, charcoal louvers, and architectural hardware.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-page="journal" data-root=".." class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <div id="site-header-mount"></div>
+
+  <main class="flex-1">
+
+    <!-- Journal Header & Featured Article -->
+    <section class="bg-surface bg-architectural-grid border-b border-outline-variant py-12">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-10">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded bg-surface-container-high border border-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-md text-on-surface">Shivay Decor Trade Journal</span>
+          </div>
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Material specs, wood care &amp; showroom notes.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Practical buying and specification guides written by our Tragad Road showroom partners for architects, carpenters, and homeowners.
+          </p>
+        </div>
+
+        <!-- Featured Article Split -->
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-sm">
+          <a href="../shivay_decor_article_detail/code.html?guide=hpl-thickness-guide" class="lg:col-span-6 aspect-[16/10] lg:aspect-auto bg-surface-container overflow-hidden block">
+            <img src="../assets/img/cat-laminates.jpg" alt="Architectural HPL laminate samples in terracotta, walnut, travertine, and teal" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500">
+          </a>
+          <div class="lg:col-span-6 p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="px-2.5 py-0.5 rounded bg-secondary/10 text-secondary font-label text-label-md">Featured Guide</span>
+                <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">6 min read</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-on-surface text-balance">
+                <a href="../shivay_decor_article_detail/code.html?guide=hpl-thickness-guide" class="hover:text-secondary transition-colors">
+                  0.8mm vs 1.0mm HPL Laminates: Choosing the Right Sheet for Kitchens &amp; Wardrobes
+                </a>
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Why exterior shutters and high-traffic counters demand 1.0mm phenolic sheets while 0.8mm liners keep wardrobe interiors crisp and cost-effective.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-on-surface">Vikas Patoliya</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Showroom Partner · Ahmedabad</span>
+              </div>
+              <a href="../shivay_decor_article_detail/code.html?guide=hpl-thickness-guide" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors">
+                <span>Read Full Guide</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Article Grid with Category Tabs -->
+    <section class="py-16 bg-background">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-8">
+        <div role="tablist" aria-label="Article categories" class="flex flex-wrap items-center gap-2 border-b border-outline-variant pb-4">
+          <button role="tab" aria-selected="true" tabindex="0" data-filter="all" class="blog-tab px-4 py-2 rounded font-label text-label-lg bg-primary text-on-primary transition-colors">
+            All Articles (6)
+          </button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-filter="surfaces" class="blog-tab px-4 py-2 rounded font-label text-label-lg bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+            Laminates, Veneers &amp; Louvers
+          </button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-filter="timber" class="blog-tab px-4 py-2 rounded font-label text-label-lg bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+            Plywood &amp; Timber
+          </button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-filter="hardware" class="blog-tab px-4 py-2 rounded font-label text-label-lg bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+            Resin &amp; Hardware
+          </button>
+        </div>
+
+        <div id="journal-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/catalog-data.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+    function renderJournal(filter = 'all') {
+      const articles = window.SHIVAY_DATA?.articles || [];
+      const filtered = articles.filter((a) => filter === 'all' || a.category === filter);
+      const grid = document.getElementById('journal-grid');
+      if (!grid) return;
+
+      grid.innerHTML = filtered
+        .map((a) => `
+          <article class="arch-card h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <a href="../shivay_decor_article_detail/code.html?guide=${a.id}" class="aspect-[4/3] w-full bg-surface-container overflow-hidden block">
+              <img src="../assets/img/${a.image}" alt="${a.title}" class="arch-card-img w-full h-full object-cover">
+            </a>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-md text-secondary">${a.categoryLabel} · ${a.readTime}</span>
+                <h3 class="font-headline text-title-lg text-on-surface">
+                  <a href="../shivay_decor_article_detail/code.html?guide=${a.id}" class="hover:text-secondary transition-colors">${a.title}</a>
+                </h3>
+                <p class="font-body text-body-md text-on-surface-variant">${a.excerpt}</p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-variant">By ${a.author}</span>
+                <a href="../shivay_decor_article_detail/code.html?guide=${a.id}" class="inline-flex items-center gap-1 font-label text-label-lg text-primary hover:text-secondary">
+                  <span>Read Guide</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `)
+        .join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderJournal('all');
+      const blogTabs = document.querySelectorAll('.blog-tab');
+      blogTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+          blogTabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          renderJournal(filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
